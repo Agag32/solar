@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Solar System | AGAG</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background:
+        linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.9)),
+        url("galaxies.jpg") center/cover fixed;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+    background: #080808;
+    border-bottom: 1px solid #b89635;
+}
+
+header h1 {
+    color: #e4c47d;
+    letter-spacing: 4px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px;
+    background: #111;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e4c47d;
+}
+
+.intro {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.intro h2 {
+    color: #e4c47d;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: #ccc;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* SOLAR SYSTEM */
+
+.system-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    padding: 20px 0;
+}
+
+.solar-system {
+    position: relative;
+    width: 850px;
+    height: 850px;
+    margin: auto;
+}
+
+.sun {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 75px;
+    height: 75px;
+    background: radial-gradient(circle,#fff6b0,#ffae00,#e34b00);
+    border-radius: 50%;
+    box-shadow: 0 0 35px #ffae00,0 0 70px #ff7000;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.sun:hover {
+    transform: translate(-50%,-50%) scale(1.15);
+}
+
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(212,175,55,.35);
+    border-radius: 50%;
+    transform: translate(-50%,-50%);
+    animation: spin linear infinite;
+}
+
+@keyframes spin {
+    from { transform: translate(-50%,-50%) rotate(0deg); }
+    to { transform: translate(-50%,-50%) rotate(360deg); }
+}
+
+.orbit button {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translate(-50%,-50%);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.orbit button:hover {
+    filter: brightness(1.5);
+    box-shadow: 0 0 20px white;
+    transform: translate(-50%,-50%) scale(1.4);
+}
+
+.orbit button:focus-visible,
+.sun:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 5px;
+}
+
+.mercury-orbit { width:150px;height:150px;animation-duration:8s; }
+.venus-orbit { width:225px;height:225px;animation-duration:12s; }
+.earth-orbit { width:300px;height:300px;animation-duration:16s; }
+.mars-orbit { width:375px;height:375px;animation-duration:21s; }
+.jupiter-orbit { width:490px;height:490px;animation-duration:30s; }
+.saturn-orbit { width:610px;height:610px;animation-duration:38s; }
+.uranus-orbit { width:730px;height:730px;animation-duration:46s; }
+.neptune-orbit { width:830px;height:830px;animation-duration:55s; }
+
+.mercury { width:11px;height:11px;background:#aaa49b; }
+.venus { width:17px;height:17px;background:#e4bd76; }
+.earth { width:20px;height:20px;background:#238bd4; }
+.mars { width:15px;height:15px;background:#c65b36; }
+.jupiter { width:35px;height:35px;background:#d5a77c; }
+.saturn { width:29px;height:29px;background:#d7bd81; }
+.uranus { width:23px;height:23px;background:#8bd6d6; }
+.neptune { width:23px;height:23px;background:#3156db; }
+
+/* INFORMATION PANEL */
+
+.info-section {
+    max-width:850px;
+    margin:30px auto 70px;
+    padding:20px;
+}
+
+.info-card {
+    background:rgba(0,0,0,.88);
+    border:1px solid #b89635;
+    border-radius:15px;
+    padding:35px;
+    text-align:center;
+    min-height:260px;
+}
+
+.info-card h2 {
+    color:#e4c47d;
+    font-size:32px;
+    margin-bottom:18px;
+}
+
+.info-card p {
+    color:#ddd;
+    line-height:1.8;
+    margin-bottom:15px;
+}
+
+.info-card .fact {
+    color:#e4c47d;
+    font-weight:bold;
+}
+
+.info-card .hint {
+    color:#999;
+    font-size:13px;
+}
+
+.info-card img {
+    width:100%;
+    max-width:400px;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+    margin:15px auto;
+}
+
+.planet-list {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin:20px;
+}
+
+.planet-list button {
+    background:#17130a;
+    color:#e4c47d;
+    border:1px solid #b89635;
+    padding:11px 17px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.planet-list button:hover {
+    background:#b89635;
+    color:black;
+}
+
+footer {
+    text-align:center;
+    padding:30px;
+    background:#080808;
+    border-top:1px solid #b89635;
+    color:#aaa;
+}
+
+footer span {
+    color:#e4c47d;
+}
+
+@media(max-width:600px) {
+    .intro h2 { font-size:27px; }
+    .info-card { padding:22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Α.Γ.Α.Γ</h1>
+    <p>Exploring the Universe</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Our Projects</a>
+    <a href="astronomy.html">Astronomy Guide</a>
+    <a href="discoveries.html">Latest Discoveries</a>
+    <a href="about.html">Who We Are</a>
+    <a href="mission.html">Our Mission</a>
+    <a href="contact.html">Contact</a>
+    <a href="tracker.html">Satellite Tracker</a>
+    <a href="events.html">Events</a>
+    <a href="solar-system.html">Solar System</a>
+</nav>
+
+<section class="intro">
+    <h2>Interactive Solar System</h2>
+    <p>
+        Explore our cosmic neighbourhood.
+        Click on any planet or the Sun to discover its
+        characteristics, facts and secrets.
+    </p>
+</section>
+
+<div class="system-wrapper">
+<div class="solar-system">
+
+    <button class="sun" aria-label="Explore the Sun"
+    onclick="showPlanet('sun')"></button>
+
+    <div class="orbit mercury-orbit">
+        <button class="mercury" aria-label="Mercury"
+        onclick="showPlanet('mercury')"></button>
+    </div>
+
+    <div class="orbit venus-orbit">
+        <button class="venus" aria-label="Venus"
+        onclick="showPlanet('venus')"></button>
+    </div>
+
+    <div class="orbit earth-orbit">
+        <button class="earth" aria-label="Earth"
+        onclick="showPlanet('earth')"></button>
+    </div>
+
+    <div class="orbit mars-orbit">
+        <button class="mars" aria-label="Mars"
+        onclick="showPlanet('mars')"></button>
+    </div>
+
+    <div class="orbit jupiter-orbit">
+        <button class="jupiter" aria-label="Jupiter"
+        onclick="showPlanet('jupiter')"></button>
+    </div>
+
+    <div class="orbit saturn-orbit">
+        <button class="saturn" aria-label="Saturn"
+        onclick="showPlanet('saturn')"></button>
+    </div>
+
+    <div class="orbit uranus-orbit">
+        <button class="uranus" aria-label="Uranus"
+        onclick="showPlanet('uranus')"></button>
+    </div>
+
+    <div class="orbit neptune-orbit">
+        <button class="neptune" aria-label="Neptune"
+        onclick="showPlanet('neptune')"></button>
+    </div>
+
+</div>
+</div>
+
+<section class="info-section">
+
+    <div class="planet-list">
+        <button onclick="showPlanet('sun')">Sun</button>
+        <button onclick="showPlanet('mercury')">Mercury</button>
+        <button onclick="showPlanet('venus')">Venus</button>
+        <button onclick="showPlanet('earth')">Earth</button>
+        <button onclick="showPlanet('mars')">Mars</button>
+        <button onclick="showPlanet('jupiter')">Jupiter</button>
+        <button onclick="showPlanet('saturn')">Saturn</button>
+        <button onclick="showPlanet('uranus')">Uranus</button>
+        <button onclick="showPlanet('neptune')">Neptune</button>
+    </div>
+
+    <div class="info-card" id="planet-info" aria-live="polite">
+        <h2>Welcome to our Solar System</h2>
+        <p>
+            Our Solar System contains eight planets,
+            countless moons, asteroids and comets.
+        </p>
+        <p class="hint">Click a planet to discover its information.</p>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2027 <span>Α.Γ.Α.Γ</span> | Exploring the Universe</p>
+    <p>Discover. Observe. Understand.</p>
+</footer>
+
+<script>
+const planetData = {
+
+sun: {
+    name:"The Sun",
+    description:"The Sun is the star at the centre of our Solar System. Its gravity holds the planets in their orbits. It provides the light and energy that make life on Earth possible.",
+    fact:"Surface temperature: approximately 5,500°C.",
+    image:"https://images-assets.nasa.gov/image/PIA17652/PIA17652~orig.jpg"
+},
+
+mercury: {
+    name:"Mercury",
+    description:"Mercury is the smallest planet and the closest to the Sun. Its surface is covered with craters, and it has almost no atmosphere to retain heat.",
+    fact:"One Mercury year lasts 88 Earth days.",
+    image:"https://images-assets.nasa.gov/image/PIA16853/PIA16853~orig.jpg"
+},
+
+venus: {
+    name:"Venus",
+    description:"Venus is a rocky planet covered by thick clouds. Its atmosphere traps enormous amounts of heat, making it the hottest planet in our Solar System.",
+    fact:"Average surface temperature: approximately 465°C.",
+    image:"https://images-assets.nasa.gov/image/PIA00271/PIA00271~orig.jpg"
+},
+
+earth: {
+    name:"Earth",
+    description:"Earth is our home planet. It has oceans of liquid water, a protective atmosphere and an incredible variety of life.",
+    fact:"Earth is approximately 4.54 billion years old.",
+    image:"https://images-assets.nasa.gov/image/PIA18033/PIA18033~orig.jpg"
+},
+
+mars: {
+    name:"Mars",
+    description:"Mars is known as the Red Planet because of iron-rich dust on its surface. Scientists investigate its rocks, atmosphere and ancient environments to understand its history.",
+    fact:"Mars has two moons: Phobos and Deimos.",
+    image:"https://images-assets.nasa.gov/image/PIA00407/PIA00407~orig.jpg"
+},
+
+jupiter: {
+    name:"Jupiter",
+    description:"Jupiter is the largest planet in the Solar System. It is a gas giant with enormous storms, powerful magnetic fields and many moons.",
+    fact:"Its Great Red Spot is a giant atmospheric storm.",
+    image:"https://images-assets.nasa.gov/image/PIA02873/PIA02873~orig.jpg"
+},
+
+saturn: {
+    name:"Saturn",
+    description:"Saturn is a gas giant famous for its spectacular rings. The rings contain countless pieces of ice and rocky material.",
+    fact:"Saturn has an extensive ring system.",
+    image:"https://images-assets.nasa.gov/image/PIA01364/PIA01364~orig.jpg"
+},
+
+uranus: {
+    name:"Uranus",
+    description:"Uranus is an ice giant with a blue-green colour caused by methane in its atmosphere. Its rotation axis is tilted dramatically.",
+    fact:"One Uranus year lasts about 84 Earth years.",
+    image:"https://images-assets.nasa.gov/image/PIA18182/PIA18182~orig.jpg"
+},
+
+neptune: {
+    name:"Neptune",
+    description:"Neptune is the most distant recognised planet from the Sun. It is an ice giant with extremely powerful winds and a deep blue appearance.",
+    fact:"One Neptune year lasts about 165 Earth years.",
+    image:"https://images-assets.nasa.gov/image/PIA01492/PIA01492~orig.jpg"
+}
+
+};
+
+function showPlanet(planet) {
+
+    const data = planetData[planet];
+
+    if (!data) return;
+
+    const panel = document.getElementById("planet-info");
+
+    panel.innerHTML = `
+        <h2>${data.name}</h2>
+
+        <img
+            src="${data.image}"
+            alt="${data.name}"
+            onerror="this.style.display='none'"
+        >
+
+        <p>${data.description}</p>
+
+        <p class="fact">Did you know? ${data.fact}</p>
+    `;
+
+    panel.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+}
+</script>
+
+</body>
+</html>

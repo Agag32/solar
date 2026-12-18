@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 Astronomy Events | Α.Γ.Α.Γ</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background:
+                linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.88)),
+                url("galaxies.jpg") center center / cover fixed;
+            color: white;
+        }
+
+        header {
+            background: rgba(0,0,0,0.85);
+            padding: 25px 15px;
+            text-align: center;
+            border-bottom: 1px solid #b89635;
+        }
+
+        header h1 {
+            color: #e4c47d;
+            font-size: 32px;
+            letter-spacing: 3px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 18px;
+            background: rgba(0,0,0,0.75);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #e4c47d;
+        }
+
+        .page-content {
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .intro h2 {
+            color: #e4c47d;
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .intro p {
+            color: #ddd;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .notice {
+            border: 1px solid #b89635;
+            background: rgba(0,0,0,0.7);
+            padding: 18px;
+            border-radius: 10px;
+            margin: 25px auto;
+            max-width: 850px;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .notice strong {
+            color: #e4c47d;
+        }
+
+        .year-title {
+            color: #e4c47d;
+            text-align: center;
+            font-size: 28px;
+            margin: 45px 0 25px;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .month-card {
+            background: rgba(0,0,0,0.78);
+            border: 1px solid #b89635;
+            border-radius: 12px;
+            padding: 22px;
+            transition: 0.3s;
+        }
+
+        .month-card:hover {
+            transform: translateY(-5px);
+            background: rgba(25,20,10,0.9);
+        }
+
+        .month-card h3 {
+            color: #e4c47d;
+            font-size: 23px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #806523;
+            padding-bottom: 10px;
+        }
+
+        .event {
+            margin-bottom: 17px;
+            padding-left: 12px;
+            border-left: 2px solid #b89635;
+        }
+
+        .event h4 {
+            color: #f0d99c;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .event p {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .event-type {
+            color: #d4af37;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            background: rgba(0,0,0,0.85);
+            border-top: 1px solid #b89635;
+            color: #aaa;
+        }
+
+        .footer span {
+            color: #e4c47d;
+        }
+
+        @media (max-width: 600px) {
+            .intro h2 {
+                font-size: 29px;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Α.Γ.Α.Γ</h1>
+    <p>Exploring the Universe</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Our Projects</a>
+    <a href="astronomy.html">Astronomy Guide</a>
+    <a href="discoveries.html">Latest Discoveries</a>
+    <a href="about.html">Who We Are</a>
+    <a href="mission.html">Our Mission</a>
+    <a href="contact.html">Contact</a>
+    <a href="tracker.html">Satellite Tracker</a>
+    <a href="events.html">Events</a>
+</nav>
+
+<main class="page-content">
+
+    <section class="intro">
+        <h2>Upcoming Astronomy Events</h2>
+
+        <p>
+            Welcome to the Α.Γ.Α.Γ Astronomy Calendar for 2027.
+            Discover the remarkable events taking place throughout
+            the year, from meteor showers and lunar eclipses to
+            solar eclipses and planetary observations.
+        </p>
+
+        <div class="notice">
+            <strong>2027 Astronomy Calendar</strong>
+            <p>
+                Explore the major astronomical events expected
+                throughout the year. Visibility depends on your
+                location, weather conditions and local sky conditions.
+            </p>
+        </div>
+    </section>
+
+    <h2 class="year-title">The Year 2027</h2>
+
+    <section class="events-grid">
+
+        <!-- JANUARY -->
+        <div class="month-card">
+            <h3>January</h3>
+
+            <div class="event">
+                <div class="event-type">Meteor Shower</div>
+                <h4>January 4 — Quadrantids</h4>
+                <p>
+                    One of the first major meteor showers of the year.
+                    Its peak is expected around January 4.
+                </p>
+            </div>
+
+            <div class="event">
+                <div class="event-type">Earth and Sun</div>
+                <h4>January 3 — Earth's Perihelion</h4>
+                <p>
+                    Earth reaches the closest point to the Sun
+                    in its yearly orbit.
+                </p>
+            </div>
+        </div>
+
+        <!-- FEBRUARY -->
+        <div class="month-card">
+            <h3>February</h3>
+
+            <div class="event">
+                <div class="event-type">Solar Eclipse</div>
+                <h4>February 6 — Annular Solar Eclipse</h4>
+                <p>
+                    An annular solar eclipse will cross parts of
+                    the Southern Hemisphere. It will not be visible
+                    as an annular eclipse from Greece.
+                </p>
+            </div>
+
+            <div class="event">
+                <div class="event-type">Lunar Eclipse</div>
+                <h4>February 20 — Penumbral Lunar Eclipse</h4>
+                <p>
+                    The Moon passes through Earth's outer shadow,
+                    creating a subtle change in its appearance.
+                </p>
+            </div>
+        </div>
+
+        <!-- MARCH -->
+        <div class="month-card">
+            <h3>March</h3>
+
+            <div class="event">
+                <div class="event-type">Seasonal Event</div>
+                <h4>March 20 — March Equinox</h4>
+                <p>
+                    The March equinox marks the beginning of
+                    astronomical spring in the Northern Hemisphere.
+                </p>
+            </div>
+
+            <div class="event">
+                <div class="event-type">Planetary Observation</div>
+                <h4>Planetary Conjunctions</h4>
+                <p>
+                    Watch for opportunities to observe the Moon
+                    appearing close to bright planets.
+                </p>
+            </div>
+        </div>
+
+        <!-- APRIL -->
+        <div class="month-card">
+            <h3>April</h3>
+
+            <div class="event">
+                <div class="event-type">Meteor Shower</div>
+                <h4>April 22–23 — Lyrids</h4>
+                <p>
+                    The Lyrid meteor shower returns, producing
+                    meteors as Earth passes through debris left
+                    by a comet.
+                </p>
+            </div>
+
+            <div class="event">
+                <div class="event-type">Sky Observation</div>
+                <h4>Spring Night Skies</h4>
+                <p>
+                    A great opportunity to explore constellations
+                    and distant galaxies.
+                </p>
+            </div>
+        </div>
+
+        <!-- MAY -->
+        <div class="month-card">
+            <h3>May</h3>
+
+            <div class="event">
+                <div class="event-type">Meteor Shower</div>
+                <h4>May 6 — Eta Aquariids</h4>
+                <p>
+                    A meteor shower associated with Halley's Comet.
+                    Its meteors are generally easier to observe
+                    from the Southern Hemisphere.
+                </p>
+            </div>
+
+            <div class="event">
+                <div class="event-type">Planetary Observation</div>
+                <h4>Planetary Visibility</h4>
+                <p>
+                    Check the night sky for changing planetary
+                    positions and opportunities for observation.
+                </p>
+            </div>
+        </div>
+
+        <!-- JUNE -->
+        <div class="month-card">
+            <h3>June</h3>
+
+            <div class="event">
+                <div class="event-type">Seasonal Event</div>
+                <h4>June 21 — June Solstice</h4>
+                <p>
+                    The Northern Hemisphere experiences its
+                    longest day of the year.
+                </p>
+            </div>
+
+            <div class="event">
+                <div class="event-type">Deep Space</div>
+                <h4>Summer Sky Observation</h4>
+                <p>
+                    Explore bright stars and the Milky Way
+                    during clear summer nights.
+                </p>
+            </div>
+        </div>
+
+        <!-- JULY -->
+        <div class="month-card">
+            <h3>July</h3>
+
+            <div class="event">
+                <div class="event-type">Meteor Shower</div>
+                <h4>July 30 — Delta Aquariids</h4>
+                <p>
+                    The Southern Delta Aquariids reach their
+                    expected peak near the end of July.
+                </p>
+            </div>
+
+            <div class="event">
+                <div class="event-type">Meteor Shower</div>
+                <h4>July 31 — Alpha Capricornids</h4>
+                <p>
+                    A smaller meteor shower known for occasionally
+                    producing bright meteors.
+                </p>
+            </div>
+        </div>
+
+        <!-- AUGUST -->
+        <div class="month-card">
+            <h3>August</h3>
+
+            <div class="event">
+                <div class="event-type">Solar Eclipse</div>
+                <h4>August 2 — Total Solar Eclipse</h4>
+                <p>
+                    A major total solar eclipse will cross parts
+                    of the world, including areas of North Africa
+                    and southern Europe.
+                </p>
+            </div>
+
+            <div class="event">
+                <div class="event-type">Meteor Shower</div>
+                <h4>August 13 — Perseids</h4>
+                <p>
+                    One of the most popular annual meteor showers,
+                    famous for producing many bright shooting stars.
+                </p>
+            </div>
+
+            <div class="event">
+                <div class="event-type">Lunar Eclipse</div>
+                <h4>August 17 — Penumbral Lunar Eclipse</h4>
+                <p>
+                    The Moon passes through Earth's outer shadow.
+                </p>
+            </div>
+        </div>
+
+        <!-- SEPTEMBER -->
+        <div class="month-card">
+            <h3>September</h3>
+
+            <div class="event">
+                <div class="event-type">Seasonal Event</div>
+                <h4>September 23 — September Equinox</h4>
+                <p>
+                    Astronomical autumn begins in the Northern
+                    Hemisphere.
+                </p>
+            </div>
+
+            <div class="event">
+                <div class="event-type">Planetary Observation</div>
+                <h4>Autumn Sky</h4>
+                <p>
+                    A new season of observing stars, planets
+                    and distant galaxies begins.
+                </p>
+            </div>
+        </div>
+
+        <!-- OCTOBER -->
+        <div class="month-card">
+            <h3>October</h3>
+
+            <div class="event">
+                <div class="event-type">Meteor Shower</div>
+                <h4>October 9 — Draconids</h4>
+                <p>
+                    The Draconid meteor shower becomes active,
+                    sometimes producing unexpected bursts
+                    of meteors.
+                </p>
+            </div>
+
+            <div class="event">
+                <div class="event-type">Meteor Shower</div>
+                <h4>October 21 — Orionids</h4>
+                <p>
+                    The Orionids are another meteor shower
+                    associated with Halley's Comet.
+                </p>
+            </div>
+        </div>
+
+        <!-- NOVEMBER -->
+        <div class="month-card">
+            <h3>November</h3>
+
+            <div class="event">
+                <div class="event-type">Meteor Shower</div>
+                <h4>November 20 — Leonids</h4>
+                <p>
+                    The Leonids return, known for their fast-moving
+                    meteors and occasional meteor storms.
+                </p>
+            </div>
+
+            <div class="event">
+                <div class="event-type">Deep Space</div>
+                <h4>Galaxy Observation</h4>
+                <p>
+                    Explore distant galaxies and star clusters
+                    during clear autumn nights.
+                </p>
+            </div>
+        </div>
+
+        <!-- DECEMBER -->
+        <div class="month-card">
+            <h3>December</h3>
+
+            <div class="event">
+                <div class="event-type">Meteor Shower</div>
+                <h4>December 14 — Geminids</h4>
+                <p>
+                    One of the strongest annual meteor showers,
+                    often producing bright and colourful meteors.
+                </p>
+            </div>
+
+            <div class="event">
+                <div class="event-type">Meteor Shower</div>
+                <h4>December 22 — Ursids</h4>
+                <p>
+                    A smaller meteor shower that takes place
+                    near the end of December.
+                </p>
+            </div>
+
+            <div class="event">
+                <div class="event-type">Seasonal Event</div>
+                <h4>December 22 — December Solstice</h4>
+                <p>
+                    Astronomical winter begins in the Northern
+                    Hemisphere.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="notice">
+        <strong>Keep Exploring</strong>
+        <p>
+            The universe is always changing. Keep looking up,
+            stay curious and discover something new with Α.Γ.Α.Γ.
+        </p>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>© 2027 <span>Α.Γ.Α.Γ</span> | Exploring the Universe</p>
+    <p>Discover. Observe. Understand.</p>
+</footer>
+
+</body>
+</html>

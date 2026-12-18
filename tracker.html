@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGAG Satellite Tracker</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+#iss-map {
+    height: 450px;
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid #d4af37;
+    margin-top: 20px;
+}
+.tracker-info { color: white; line-height: 2; }
+#satellite-search {
+    width: 65%;
+    padding: 12px;
+    border-radius: 7px;
+    border: 1px solid #d4af37;
+}
+#search-button {
+    padding: 12px;
+    background: #d4af37;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+#results {
+    color: white;
+    margin-top: 15px;
+}
+.satellite-option {
+    display: block;
+    margin: 8px 0;
+    padding: 10px;
+    background: #222;
+    color: white;
+    border: 1px solid #d4af37;
+    border-radius: 7px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Α.Γ.Α.Γ</h1>
+<p>Live Satellite Tracking Centre</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="projects.html">Our Projects</a>
+<a href="astronomy.html">Astronomy Guide</a>
+<a href="discoveries.html">Latest Discoveries</a>
+<a href="about.html">Who We Are</a>
+<a href="mission.html">Our Mission</a>
+<a href="contact.html">Contact</a>
+<a href="tracker.html">Satellite Tracker</a>
+</nav>
+
+<main class="page-content">
+
+<h1>Satellite Tracking Centre</h1>
+
+<div class="page-card">
+<h2>Search for a Satellite</h2>
+<p>Search by satellite name, for example ISS, NOAA 19 or Hubble.</p>
+
+<input id="satellite-search" type="text"
+placeholder="Enter satellite name">
+
+<button id="search-button" onclick="searchSatellites()">
+Search
+</button>
+
+<div id="results"></div>
+<p id="status">Ready to search.</p>
+</div>
+
+<div class="page-card">
+<h2 id="selected-name">International Space Station</h2>
+<div id="iss-map"></div>
+</div>
+
+<div class="page-card">
+<h2>Live Position Data</h2>
+<div class="tracker-info">
+<p>Latitude: <span id="latitude">Loading...</span></p>
+<p>Longitude: <span id="longitude">Loading...</span></p>
+<p>Altitude: <span id="altitude">Loading...</span></p>
+<p>Last update: <span id="updated">Loading...</span></p>
+</div>
+</div>
+
+</main>
+
+<footer>
+<p>© 2026 Α.Γ.Α.Γ | Exploring the Universe</p>
+<p>Orbital data: CelesTrak | Map imagery: NASA GIBS</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/satellite.js/5.0.0/satellite.min.js"></script>
+
+<script>
+const map = L.map('iss-map').setView([0, 0], 2);
+
+L.tileLayer(
+'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_NextGeneration/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg',
+{
+    attribution: 'NASA Blue Marble imagery via NASA GIBS',
+    maxNativeZoom: 8,
+    maxZoom: 8
+}
+).addTo(map);
+
+const marker = L.circleMarker([0, 0], {
+    radius: 9,
+    color: '#ffffff',
+    fillColor: '#d4af37',
+    fillOpacity: 1
+}).addTo(map);
+
+let selectedSatellite = null;
+let updateTimer = null;
+
+async function searchSatellites() {
+    const query = document.getElementById('satellite-search').value.trim();
+    const results = document.getElementById('results');
+    const status = document.getElementById('status');
+
+    if (!query) {
+        status.textContent = 'Please enter a satellite name.';
+        return;
+    }
+
+    results.innerHTML = '';
+    status.textContent = 'Searching satellite database...';
+
+    try {
+        const url =
+            'https://celestrak.org/NORAD/elements/gp.php?NAME=' +
+            encodeURIComponent(query) + '&FORMAT=TLE';
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error('Satellite search unavailable');
+        }
+
+        const text = await response.text();
+        const lines = text.trim().split(/\r?\n/);
+        const satellites = [];
+
+        for (let i = 0; i + 2 < lines.length; i += 3) {
+            const name = lines[i].trim();
+            const line1 = lines[i + 1].trim();
+            const line2 = lines[i + 2].trim();
+
+            if (line1.startsWith('1 ') && line2.startsWith('2 ')) {
+                satellites.push({ name, line1, line2 });
+            }
+        }
+
+        if (satellites.length === 0) {
+            status.textContent = 'No matching satellites found.';
+            return;
+        }
+
+        status.textContent = satellites.length + ' result(s) found. Select one:';
+
+        satellites.slice(0, 20).forEach(sat => {
+            const button = document.createElement('button');
+            button.className = 'satellite-option';
+            button.textContent = sat.name;
+
+            button.onclick = () => selectSatellite(sat);
+
+            results.appendChild(button);
+        });
+
+    } catch (error) {
+        status.textContent =
+            'Search failed. Check your internet connection and try again.';
+    }
+}
+
+function selectSatellite(sat) {
+    try {
+        selectedSatellite = {
+            name: sat.name,
+            record: satellite.twoline2satrec(sat.line1, sat.line2)
+        };
+
+        document.getElementById('selected-name').textContent = sat.name;
+        document.getElementById('status').textContent =
+            'Tracking selected satellite...';
+
+        if (updateTimer) clearInterval(updateTimer);
+
+        updatePosition();
+        updateTimer = setInterval(updatePosition, 5000);
+
+    } catch (error) {
+        document.getElementById('status').textContent =
+            'Could not calculate this satellite position.';
+    }
+}
+
+function updatePosition() {
+    if (!selectedSatellite) return;
+
+    try {
+        const now = new Date();
+
+        const positionAndVelocity = satellite.propagate(
+            selectedSatellite.record,
+            now
+        );
+
+        if (!positionAndVelocity.position) {
+            throw new Error('Position unavailable');
+        }
+
+        const gmst = satellite.gstime(now);
+
+        const geo = satellite.eciToGeodetic(
+            positionAndVelocity.position,
+            gmst
+        );
+
+        const latitude = satellite.degreesLat(geo.latitude);
+        const longitude = satellite.degreesLong(geo.longitude);
+        const altitude = geo.height;
+
+        marker.setLatLng([latitude, longitude]);
+
+        map.setView([latitude, longitude], 3);
+
+        document.getElementById('latitude').textContent =
+            latitude.toFixed(3) + '°';
+
+        document.getElementById('longitude').textContent =
+            longitude.toFixed(3) + '°';
+
+        document.getElementById('altitude').textContent =
+            altitude.toFixed(1) + ' km';
+
+        document.getElementById('updated').textContent =
+            now.toLocaleTimeString();
+
+        document.getElementById('status').textContent =
+            '● POSITION UPDATED';
+
+    } catch (error) {
+        document.getElementById('status').textContent =
+            'Position unavailable. Try searching again.';
+    }
+}
+
+document.getElementById('satellite-search')
+.addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') searchSatellites();
+});
+
+// Start with the ISS
+document.getElementById('satellite-search').value = 'ISS';
+searchSatellites();
+</script>
+
+</body>
+</html>

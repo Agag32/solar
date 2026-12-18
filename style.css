@@ -1,0 +1,80 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000000 url("space.jpg") center center / cover no-repeat fixed;
+    color: #e4c47d;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 7%;
+    border-bottom: 1px solid #29221a;
+}
+
+nav a {
+    color: #e4c47d;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10%;
+    background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.65));
+}
+
+.hero h1 {
+    font-size: 65px;
+    color: #e4c47d;
+    margin: 20px 0;
+}
+
+section {
+    padding: 80px 10%;
+}
+
+p, h2, h3, li, span, button {
+    color: #e4c47d;
+}
+
+.page-content {
+    max-width: 1100px;
+    margin: 80px auto;
+    padding: 30px;
+    color: white;
+}
+
+.page-content h1 {
+    color: #d4af37;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.page-content h2 {
+    color: #d4af37;
+    margin-top: 35px;
+}
+
+.page-content p {
+    color: #eeeeee;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.page-card {
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid #b89635;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px 0;
+}

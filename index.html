@@ -33,7 +33,149 @@
       <h1>Explore the Universe</h1>
       <p>Discover the wonders of space with Α.Γ.Α.Γ.</p>
     </section>
+<section id="moon-calendar" class="page-content">
+    <div class="page-card">
+        <h2>🌙 AGAG Moon Calendar 2027</h2>
+        <p>Explore how much of the Moon will be illuminated every day in 2027.</p>
 
+        <div style="display:flex; justify-content:center; align-items:center; gap:15px; margin:25px 0;">
+            <button onclick="changeMoonMonth(-1)"
+                style="background:#c9a45c;color:black;border:0;padding:10px 18px;border-radius:8px;cursor:pointer;">
+                ❮
+            </button>
+
+            <h2 id="moon-month-title" style="color:#e4c47d;margin:0;">
+                January 2027
+            </h2>
+
+            <button onclick="changeMoonMonth(1)"
+                style="background:#c9a45c;color:black;border:0;padding:10px 18px;border-radius:8px;cursor:pointer;">
+                ❯
+            </button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;">
+            <div>Sun</div><div>Mon</div><div>Tue</div>
+            <div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+
+        <div id="moon-calendar-grid"
+             style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px;">
+        </div>
+
+        <div style="margin-top:25px;text-align:center;">
+            <h3 style="color:#e4c47d;">Moon Illumination</h3>
+            <p>🌑 0% = New Moon</p>
+            <p>🌓 50% = Half illuminated</p>
+            <p>🌕 100% = Full Moon</p>
+        </div>
+
+        <p style="font-size:12px;color:#aaa;text-align:center;margin-top:20px;">
+            Daily illumination percentages are astronomical estimates.
+            Data model: approximate lunar cycle.
+        </p>
+    </div>
+</section>
+
+<script>
+let moonMonth = 0;
+
+const moonNames = [
+    "January", "February", "March", "April",
+    "May", "June", "July", "August",
+    "September", "October", "November", "December"
+];
+
+function getMoonInfo(date) {
+    const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14);
+    const lunarCycle = 29.530588853;
+    const time = Date.UTC(
+        date.getUTCFullYear(),
+        date.getUTCMonth(),
+        date.getUTCDate(),
+        12
+    );
+
+    let age = ((time - knownNewMoon) / 86400000) % lunarCycle;
+    if (age < 0) age += lunarCycle;
+
+    const phase = age / lunarCycle;
+    const illumination =
+        (1 - Math.cos(2 * Math.PI * phase)) / 2;
+
+    let emoji;
+
+    if (phase < 0.03 || phase > 0.97) emoji = "🌑";
+    else if (phase < 0.22) emoji = "🌒";
+    else if (phase < 0.28) emoji = "🌓";
+    else if (phase < 0.47) emoji = "🌔";
+    else if (phase < 0.53) emoji = "🌕";
+    else if (phase < 0.72) emoji = "🌖";
+    else if (phase < 0.78) emoji = "🌗";
+    else emoji = "🌘";
+
+    return {
+        percent: Math.round(illumination * 100),
+        emoji: emoji
+    };
+}
+
+function renderMoonCalendar() {
+    const grid = document.getElementById("moon-calendar-grid");
+    const title = document.getElementById("moon-month-title");
+
+    title.textContent = moonNames[moonMonth] + " 2027";
+    grid.innerHTML = "";
+
+    const firstDay = new Date(Date.UTC(2027, moonMonth, 1)).getUTCDay();
+    const daysInMonth = new Date(
+        Date.UTC(2027, moonMonth + 1, 0)
+    ).getUTCDate();
+
+    for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("div");
+        grid.appendChild(empty);
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(Date.UTC(2027, moonMonth, day));
+        const moon = getMoonInfo(date);
+
+        const cell = document.createElement("div");
+
+        cell.style.cssText = `
+            background:#171717;
+            border:1px solid #735b32;
+            border-radius:8px;
+            padding:8px 2px;
+            min-width:0;
+            text-align:center;
+        `;
+
+        cell.innerHTML = `
+            <div style="color:#e4c47d;font-weight:bold;">${day}</div>
+            <div style="font-size:20px;margin:5px 0;">${moon.emoji}</div>
+            <div style="font-size:12px;color:white;">${moon.percent}%</div>
+        `;
+
+        cell.title = day + " " + moonNames[moonMonth] +
+            " 2027: " + moon.percent + "% illuminated";
+
+        grid.appendChild(cell);
+    }
+}
+
+function changeMoonMonth(direction) {
+    moonMonth += direction;
+
+    if (moonMonth < 0) moonMonth = 11;
+    if (moonMonth > 11) moonMonth = 0;
+
+    renderMoonCalendar();
+}
+
+renderMoonCalendar();
+</script>
     <section id="agag-picture" class="page-content">
     <div class="page-card">
         <h2>AGAG Picture of the Day</h2>

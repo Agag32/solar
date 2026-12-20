@@ -33,148 +33,232 @@
       <h1>Explore the Universe</h1>
       <p>Discover the wonders of space with Α.Γ.Α.Γ.</p>
     </section>
-<section id="moon-calendar" class="page-content">
-    <div class="page-card">
-        <h2>🌙 AGAG Moon Calendar 2027</h2>
-        <p>Explore how much of the Moon will be illuminated every day in 2027.</p>
+    <section id="moon-calendar" class="page-content">
+<div class="page-card">
+<h2>🌙 AGAG Moon Calendar 2027</h2>
+<p>Explore every lunar phase throughout 2027.</p>
 
-        <div style="display:flex; justify-content:center; align-items:center; gap:15px; margin:25px 0;">
-            <button onclick="changeMoonMonth(-1)"
-                style="background:#c9a45c;color:black;border:0;padding:10px 18px;border-radius:8px;cursor:pointer;">
-                ❮
-            </button>
+<div style="display:flex;justify-content:center;align-items:center;gap:15px;margin:25px 0;">
+<button onclick="agagChangeMonth(-1)">❮</button>
+<h2 id="agagMonth" style="color:#e4c47d;">January 2027</h2>
+<button onclick="agagChangeMonth(1)">❯</button>
+</div>
 
-            <h2 id="moon-month-title" style="color:#e4c47d;margin:0;">
-                January 2027
-            </h2>
+<div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px;">
+<b>Sun</b><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b><b>Sat</b>
+</div>
 
-            <button onclick="changeMoonMonth(1)"
-                style="background:#c9a45c;color:black;border:0;padding:10px 18px;border-radius:8px;cursor:pointer;">
-                ❯
-            </button>
-        </div>
+<div id="agagDays" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px;"></div>
 
-        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;">
-            <div>Sun</div><div>Mon</div><div>Tue</div>
-            <div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
-        </div>
+<div style="margin-top:25px;line-height:2;">
+<h3 style="color:#e4c47d;">Moon Phase Guide</h3>
+<p>🌑 New Moon</p>
+<p>🌒 Waxing Crescent</p>
+<p>🌓 First Quarter</p>
+<p>🌔 Waxing Gibbous</p>
+<p>🌕 Full Moon</p>
+<p>🌖 Waning Gibbous</p>
+<p>🌗 Last Quarter</p>
+<p>🌘 Waning Crescent</p>
+</div>
 
-        <div id="moon-calendar-grid"
-             style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px;">
-        </div>
-
-        <div style="margin-top:25px;text-align:center;">
-            <h3 style="color:#e4c47d;">Moon Illumination</h3>
-            <p>🌑 0% = New Moon</p>
-            <p>🌓 50% = Half illuminated</p>
-            <p>🌕 100% = Full Moon</p>
-        </div>
-
-        <p style="font-size:12px;color:#aaa;text-align:center;margin-top:20px;">
-            Daily illumination percentages are astronomical estimates.
-            Data model: approximate lunar cycle.
-        </p>
-    </div>
+<div id="agagMoonDetails" style="margin-top:20px;padding:15px;background:#171717;border-radius:10px;">
+Select a day to explore its Moon phase.
+</div>
+</div>
 </section>
 
 <script>
-let moonMonth = 0;
-
-const moonNames = [
-    "January", "February", "March", "April",
-    "May", "June", "July", "August",
-    "September", "October", "November", "December"
+const agagMonths = [
+"January","February","March","April","May","June",
+"July","August","September","October","November","December"
 ];
 
-function getMoonInfo(date) {
-    const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14);
-    const lunarCycle = 29.530588853;
-    const time = Date.UTC(
-        date.getUTCFullYear(),
-        date.getUTCMonth(),
-        date.getUTCDate(),
-        12
-    );
+const agagPhases = {
+"2027-01-07":["🌑","New Moon"],
+"2027-01-15":["🌓","First Quarter"],
+"2027-01-22":["🌕","Full Moon"],
+"2027-01-29":["🌗","Last Quarter"],
 
-    let age = ((time - knownNewMoon) / 86400000) % lunarCycle;
-    if (age < 0) age += lunarCycle;
+"2027-02-06":["🌑","New Moon"],
+"2027-02-14":["🌓","First Quarter"],
+"2027-02-20":["🌕","Full Moon"],
+"2027-02-28":["🌗","Last Quarter"],
 
-    const phase = age / lunarCycle;
-    const illumination =
-        (1 - Math.cos(2 * Math.PI * phase)) / 2;
+"2027-03-08":["🌑","New Moon"],
+"2027-03-15":["🌓","First Quarter"],
+"2027-03-22":["🌕","Full Moon"],
+"2027-03-30":["🌗","Last Quarter"],
 
-    let emoji;
+"2027-04-06":["🌑","New Moon"],
+"2027-04-13":["🌓","First Quarter"],
+"2027-04-20":["🌕","Full Moon"],
+"2027-04-28":["🌗","Last Quarter"],
 
-    if (phase < 0.03 || phase > 0.97) emoji = "🌑";
-    else if (phase < 0.22) emoji = "🌒";
-    else if (phase < 0.28) emoji = "🌓";
-    else if (phase < 0.47) emoji = "🌔";
-    else if (phase < 0.53) emoji = "🌕";
-    else if (phase < 0.72) emoji = "🌖";
-    else if (phase < 0.78) emoji = "🌗";
-    else emoji = "🌘";
+"2027-05-06":["🌑","New Moon"],
+"2027-05-13":["🌓","First Quarter"],
+"2027-05-20":["🌕","Full Moon"],
+"2027-05-28":["🌗","Last Quarter"],
 
-    return {
-        percent: Math.round(illumination * 100),
-        emoji: emoji
-    };
-}
+"2027-06-04":["🌑","New Moon"],
+"2027-06-11":["🌓","First Quarter"],
+"2027-06-19":["🌕","Full Moon"],
+"2027-06-27":["🌗","Last Quarter"],
 
-function renderMoonCalendar() {
-    const grid = document.getElementById("moon-calendar-grid");
-    const title = document.getElementById("moon-month-title");
+"2027-07-04":["🌑","New Moon"],
+"2027-07-10":["🌓","First Quarter"],
+"2027-07-18":["🌕","Full Moon"],
+"2027-07-26":["🌗","Last Quarter"],
 
-    title.textContent = moonNames[moonMonth] + " 2027";
-    grid.innerHTML = "";
+"2027-08-02":["🌑","New Moon"],
+"2027-08-09":["🌓","First Quarter"],
+"2027-08-17":["🌕","Full Moon"],
+"2027-08-25":["🌗","Last Quarter"],
+"2027-08-31":["🌑","New Moon"],
 
-    const firstDay = new Date(Date.UTC(2027, moonMonth, 1)).getUTCDay();
-    const daysInMonth = new Date(
-        Date.UTC(2027, moonMonth + 1, 0)
-    ).getUTCDate();
+"2027-09-07":["🌓","First Quarter"],
+"2027-09-15":["🌕","Full Moon"],
+"2027-09-23":["🌗","Last Quarter"],
+"2027-09-30":["🌑","New Moon"],
 
-    for (let i = 0; i < firstDay; i++) {
-        const empty = document.createElement("div");
-        grid.appendChild(empty);
+"2027-10-07":["🌓","First Quarter"],
+"2027-10-15":["🌕","Full Moon"],
+"2027-10-22":["🌗","Last Quarter"],
+"2027-10-29":["🌑","New Moon"],
+
+"2027-11-06":["🌓","First Quarter"],
+"2027-11-14":["🌕","Full Moon"],
+"2027-11-21":["🌗","Last Quarter"],
+"2027-11-28":["🌑","New Moon"],
+
+"2027-12-06":["🌓","First Quarter"],
+"2027-12-13":["🌕","Full Moon"],
+"2027-12-20":["🌗","Last Quarter"],
+"2027-12-27":["🌑","New Moon"]
+};
+
+let agagMonthIndex = 0;
+
+function agagGetPhase(date) {
+    const key = date.toISOString().slice(0,10);
+
+    if (agagPhases[key]) return agagPhases[key];
+
+    const known = Object.keys(agagPhases)
+        .map(k => ({date:k, time:Date.parse(k+"T12:00:00Z")}))
+        .sort((a,b) => a.time-b.time);
+
+    const time = date.getTime();
+    let previous = null;
+    let next = null;
+
+    for (const p of known) {
+        if (p.time <= time) previous = p;
+        if (p.time > time) {
+            next = p;
+            break;
+        }
     }
 
-    for (let day = 1; day <= daysInMonth; day++) {
-        const date = new Date(Date.UTC(2027, moonMonth, day));
-        const moon = getMoonInfo(date);
+    if (!previous) return ["🌒","Waxing Crescent"];
 
-        const cell = document.createElement("div");
+    const days = (time-previous.time)/86400000;
+    const interval = next ? (next.time-previous.time)/86400000 : 7;
 
-        cell.style.cssText = `
-            background:#171717;
-            border:1px solid #735b32;
-            border-radius:8px;
-            padding:8px 2px;
-            min-width:0;
-            text-align:center;
-        `;
+    if (previous.date.includes("01-07") ||
+        previous.date.includes("02-06") ||
+        previous.date.includes("03-08") ||
+        previous.date.includes("04-06") ||
+        previous.date.includes("05-06") ||
+        previous.date.includes("06-04") ||
+        previous.date.includes("07-04") ||
+        previous.date.includes("08-02") ||
+        previous.date.includes("08-31") ||
+        previous.date.includes("09-30") ||
+        previous.date.includes("10-29") ||
+        previous.date.includes("11-28") ||
+        previous.date.includes("12-27")) {
+        return days < interval/2
+            ? ["🌒","Waxing Crescent"]
+            : ["🌔","Waxing Gibbous"];
+    }
 
-        cell.innerHTML = `
-            <div style="color:#e4c47d;font-weight:bold;">${day}</div>
-            <div style="font-size:20px;margin:5px 0;">${moon.emoji}</div>
-            <div style="font-size:12px;color:white;">${moon.percent}%</div>
-        `;
+    if (previous.date.includes("01-15") ||
+        previous.date.includes("02-14") ||
+        previous.date.includes("03-15") ||
+        previous.date.includes("04-13") ||
+        previous.date.includes("05-13") ||
+        previous.date.includes("06-11") ||
+        previous.date.includes("07-10") ||
+        previous.date.includes("08-09") ||
+        previous.date.includes("09-07") ||
+        previous.date.includes("10-07") ||
+        previous.date.includes("11-06") ||
+        previous.date.includes("12-06")) {
+        return days < interval/2
+            ? ["🌔","Waxing Gibbous"]
+            : ["🌕","Full Moon approaching"];
+    }
 
-        cell.title = day + " " + moonNames[moonMonth] +
-            " 2027: " + moon.percent + "% illuminated";
+    return days < interval/2
+        ? ["🌖","Waning Gibbous"]
+        : ["🌘","Waning Crescent"];
+}
 
+function agagSelectDay(day) {
+    const date = new Date(Date.UTC(2027,agagMonthIndex,day,12));
+    const key = date.toISOString().slice(0,10);
+    const phase = agagGetPhase(date);
+
+    document.getElementById("agagMoonDetails").innerHTML =
+        "<h3 style='color:#e4c47d'>" + phase[0] + " " +
+        day + " " + agagMonths[agagMonthIndex] + " 2027</h3>" +
+        "<p>" + phase[1] + "</p>" +
+        (agagPhases[key] ? "<p>Official primary phase date</p>" :
+        "<p>Approximate phase between primary phase dates</p>");
+}
+
+function agagRender() {
+    document.getElementById("agagMonth").textContent =
+        agagMonths[agagMonthIndex] + " 2027";
+
+    const grid = document.getElementById("agagDays");
+    grid.innerHTML = "";
+
+    const first = new Date(Date.UTC(2027,agagMonthIndex,1)).getUTCDay();
+    const total = new Date(Date.UTC(2027,agagMonthIndex+1,0)).getUTCDate();
+
+    for(let i=0;i<first;i++) {
+        grid.appendChild(document.createElement("div"));
+    }
+
+    for(let day=1;day<=total;day++) {
+        const date = new Date(Date.UTC(2027,agagMonthIndex,day,12));
+        const phase = agagGetPhase(date);
+        const key = date.toISOString().slice(0,10);
+        const cell = document.createElement("button");
+
+        cell.style.cssText =
+            "background:#171717;color:white;border:1px solid #735b32;" +
+            "border-radius:8px;padding:7px 1px;min-width:0;cursor:pointer;";
+
+        cell.innerHTML =
+            "<b style='color:#e4c47d'>" + day + "</b><br>" +
+            "<span style='font-size:21px'>" + phase[0] + "</span>" +
+            (agagPhases[key] ?
+            "<br><span style='font-size:9px;color:#e4c47d'>MAIN PHASE</span>" : "");
+
+        cell.onclick = () => agagSelectDay(day);
         grid.appendChild(cell);
     }
 }
 
-function changeMoonMonth(direction) {
-    moonMonth += direction;
-
-    if (moonMonth < 0) moonMonth = 11;
-    if (moonMonth > 11) moonMonth = 0;
-
-    renderMoonCalendar();
+function agagChangeMonth(direction) {
+    agagMonthIndex = (agagMonthIndex+direction+12)%12;
+    agagRender();
 }
 
-renderMoonCalendar();
+agagRender();
 </script>
     <section id="agag-picture" class="page-content">
     <div class="page-card">

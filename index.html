@@ -1,140 +1,423 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Α.Γ.Α.Γ Astronomy</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Α.Γ.Α.Γ Astronomy</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
 <a href="chat.html" class="chat-launcher" title="AGAG AI Assistant">💬</a>
+
 <header>
     <h2>Α.Γ.Α.Γ</h2>
+
     <nav>
-    <a href="index.html">Home</a>
-    <a href="projects.html">Our Projects</a>
-    <a href="astronomy.html">Astronomy Guide</a>
-    <a href="discoveries.html">Latest Discoveries</a>
-    <a href="about.html">Who We Are</a>
-    <a href="mission.html">Our Mission</a>
-    <a href="contact.html">Contact</a>
-    <a href="/solar/solar-system.html">Solar System</a>
-    <a href="tracker.html">Satelite Tracker</a>
-</nav>
-  </header>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Our Projects</a>
+        <a href="astronomy.html">Astronomy Guide</a>
+        <a href="discoveries.html">Latest Discoveries</a>
+        <a href="about.html">Who We Are</a>
+        <a href="mission.html">Our Mission</a>
+        <a href="contact.html">Contact</a>
+        <a href="solar-system.html">Solar System</a>
+        <a href="tracker.html">Satellite Tracker</a>
+        <a href="events.html">Space Events</a>
+    </nav>
+</header>
 
-  <div class="beta-notice">
-  This website is new and under development. You may experience bugs or errors.
-  </div>
+<div class="beta-notice">
+    This website is new and under development. You may experience bugs or errors.
+</div>
 
-  <main>
+<main>
+
+    <!-- HOME -->
     <section class="hero" id="home">
-      <p>EXPLORE • DISCOVER • LEARN</p>
-      <h1>Explore the Universe</h1>
-      <p>Discover the wonders of space with Α.Γ.Α.Γ.</p>
+        <p>EXPLORE • DISCOVER • LEARN</p>
+        <h1>Explore the Universe</h1>
+        <p>Discover the wonders of space with Α.Γ.Α.Γ.</p>
     </section>
+
+
+    <!-- MOON CALENDAR -->
     <section id="moon-calendar" class="page-content">
-<div class="page-card">
-<h2>🌙 AGAG Moon Calendar 2027</h2>
-<p>Explore every lunar phase throughout 2027.</p>
+        <div class="page-card">
 
-<div style="display:flex;justify-content:center;align-items:center;gap:15px;margin:25px 0;">
-<button onclick="agagChangeMonth(-1)">❮</button>
-<h2 id="agagMonth" style="color:#e4c47d;">January 2027</h2>
-<button onclick="agagChangeMonth(1)">❯</button>
-</div>
+            <h2>🌙 AGAG Moon Calendar 2027</h2>
+            <p>Explore the Moon's phases throughout 2027.</p>
 
-<div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px;">
-<b>Sun</b><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b><b>Sat</b>
-</div>
+            <div style="display:flex;justify-content:center;align-items:center;gap:15px;margin:25px 0;">
+                <button onclick="agagChangeMonth(-1)">❮</button>
+                <h2 id="agagMonth" style="color:#e4c47d;">January 2027</h2>
+                <button onclick="agagChangeMonth(1)">❯</button>
+            </div>
 
-<div id="agagDays" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px;"></div>
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px;">
+                <b>Sun</b><b>Mon</b><b>Tue</b><b>Wed</b>
+                <b>Thu</b><b>Fri</b><b>Sat</b>
+            </div>
 
-<div style="margin-top:25px;line-height:2;">
-<h3 style="color:#e4c47d;">Moon Phase Guide</h3>
-<p>🌑 New Moon</p>
-<p>🌒 Waxing Crescent</p>
-<p>🌓 First Quarter</p>
-<p>🌔 Waxing Gibbous</p>
-<p>🌕 Full Moon</p>
-<p>🌖 Waning Gibbous</p>
-<p>🌗 Last Quarter</p>
-<p>🌘 Waning Crescent</p>
-</div>
+            <div id="agagDays" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px;"></div>
 
-<div id="agagMoonDetails" style="margin-top:20px;padding:15px;background:#171717;border-radius:10px;">
-Select a day to explore its Moon phase.
-</div>
-</div>
-</section>
+            <div style="margin-top:25px;line-height:2;">
+                <h3 style="color:#e4c47d;">Moon Phase Guide</h3>
+                <p>🌑 New Moon</p>
+                <p>🌒 Waxing Crescent</p>
+                <p>🌓 First Quarter</p>
+                <p>🌔 Waxing Gibbous</p>
+                <p>🌕 Full Moon</p>
+                <p>🌖 Waning Gibbous</p>
+                <p>🌗 Last Quarter</p>
+                <p>🌘 Waning Crescent</p>
+            </div>
 
+            <div id="agagMoonDetails" style="margin-top:20px;padding:15px;background:#171717;border-radius:10px;">
+                Select a day to explore its Moon phase.
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- GALAXY OF THE WEEK -->
+    <section id="galaxy-of-the-week" class="page-content">
+        <div class="page-card">
+
+            <h2>🌌 AGAG Galaxy of the Week</h2>
+
+            <img src="galaxy-of-the-week.jpg"
+                 alt="Andromeda Galaxy M31"
+                 style="width:100%;max-height:450px;object-fit:contain;border-radius:12px;">
+
+            <h3 style="color:#e4c47d;">The Andromeda Galaxy (M31)</h3>
+
+            <p>
+                This week's featured galaxy is Andromeda, one of the
+                most fascinating galaxies in our cosmic neighbourhood.
+                It is a vast spiral galaxy located approximately
+                2.5 million light-years from Earth.
+            </p>
+
+            <h3>🌠 A Giant Spiral Galaxy</h3>
+
+            <p>
+                Andromeda contains an enormous collection of stars,
+                gas and cosmic dust. Its spiral structure makes it
+                one of the most recognisable galaxies in the night sky.
+                It is also larger in diameter than the Milky Way.
+            </p>
+
+            <h3>🔭 Our Galactic Neighbour</h3>
+
+            <p>
+                Andromeda is the nearest major galaxy to our Milky Way.
+                Astronomers study its structure and compare it with
+                our own galaxy.
+            </p>
+
+            <h3>✨ A Future Galactic Encounter</h3>
+
+            <p>
+                Andromeda and the Milky Way are moving relative to
+                one another. Their future interaction will reshape
+                both galaxies over billions of years.
+            </p>
+
+            <h3>🚀 Why AGAG Selected It</h3>
+
+            <p>
+                Andromeda reminds us how enormous and fascinating
+                the universe is. Studying this galaxy helps us
+                understand the evolution and structure of galaxies.
+            </p>
+
+            <p style="color:#c9a45c;">
+                Selected by AGAG | Galaxy of the Week
+            </p>
+
+        </div>
+    </section>
+
+
+    
+
+    <!-- LATEST DISCOVERIES -->
+    <section id="discoveries" class="page-content">
+        <div class="page-card">
+
+            <h2>Latest Discoveries</h2>
+            <p>Explore discoveries in astronomy and space science.</p>
+
+            <h3>1. Hubble Captures a Sea of Stars</h3>
+            <p><strong>December 16, 2026</strong></p>
+            <p>
+                NASA's Hubble Space Telescope captured a spectacular
+                region filled with stars near the centre of the Milky Way.
+            </p>
+
+            <h3>2. Two Supermassive Black Holes Discovered Close Together</h3>
+            <p><strong>December 13, 2026</strong></p>
+            <p>
+                Observations from NASA's Chandra X-ray Observatory
+                helped researchers study two supermassive black holes
+                in a distant system.
+            </p>
+
+            <h3>3. Gaia Creates an Incredible Map of the Galaxy</h3>
+            <p><strong>December 2026</strong></p>
+            <p>
+                ESA's Gaia mission collected enormous amounts of
+                astronomical observations to help map our galaxy.
+            </p>
+
+            <h3>4. The Future of Space Telescopes</h3>
+            <p>
+                New telescopes will help astronomers explore distant
+                galaxies, stars and planetary systems.
+            </p>
+
+            <p><strong>Α.Γ.Α.Γ — Exploring Beyond the Unknown.</strong></p>
+
+        </div>
+    </section>
+
+
+    <!-- PROJECTS -->
+    <section id="projects" class="page-content">
+        <div class="page-card">
+
+            <h2>Our Projects</h2>
+            <p>Discover what Α.Γ.Α.Γ is working on.</p>
+
+            <h3>Astronomy & Space Observation</h3>
+            <p>
+                We explore planets, stars, galaxies and other celestial
+                objects through astronomical observation and research.
+            </p>
+
+            <h3>Space Research</h3>
+            <p>
+                We investigate fascinating cosmic phenomena and work
+                to better understand how the universe works.
+            </p>
+
+            <h3>Technology & Innovation</h3>
+            <p>
+                We aim to develop creative technological ideas and
+                tools that could support future astronomy and
+                space exploration.
+            </p>
+
+            <h3>Our Vision</h3>
+            <p>
+                Our goal is to turn curiosity into discovery.
+                Every project brings us closer to understanding
+                the universe.
+            </p>
+
+            <a href="projects.html">Explore Our Projects</a>
+
+        </div>
+    </section>
+
+
+    <!-- ASTRONOMY GUIDE -->
+    <section id="guide" class="page-content">
+        <div class="page-card">
+
+            <h2>Astronomy Guide</h2>
+            <p>Learn about stars, galaxies and the universe.</p>
+
+            <h3>1. Famous Black Holes</h3>
+            <p><strong>Sagittarius A*</strong> is the supermassive black hole at the centre of our Milky Way.</p>
+            <p><strong>M87*</strong> became the first black hole ever imaged.</p>
+            <p><strong>Cygnus X-1</strong> is one of the first widely accepted black hole discoveries.</p>
+
+            <h3>2. Extraordinary Stars</h3>
+            <p><strong>The Sun:</strong> The star at the centre of our solar system.</p>
+            <p><strong>Betelgeuse:</strong> A giant red supergiant in Orion.</p>
+            <p><strong>Sirius:</strong> The brightest star in Earth's night sky.</p>
+            <p><strong>Proxima Centauri:</strong> The closest known star to our Sun.</p>
+
+            <h3>3. Planetary Systems</h3>
+            <p><strong>Our Solar System:</strong> Eight planets orbiting the Sun.</p>
+            <p><strong>TRAPPIST-1:</strong> A system with seven known Earth-sized planets.</p>
+            <p><strong>Kepler-90:</strong> A system with eight confirmed planets.</p>
+
+            <h3>4. Exoplanets and the Search for Life</h3>
+            <p><strong>Proxima Centauri b:</strong> A nearby planet in its star's habitable zone.</p>
+            <p><strong>TRAPPIST-1e:</strong> An Earth-sized world of scientific interest.</p>
+            <p><strong>TOI-700 d:</strong> A planet in its star's habitable zone.</p>
+            <p><strong>K2-18 b:</strong> A planet whose atmosphere is being studied by astronomers.</p>
+            <p><strong>Kepler-186f:</strong> An Earth-sized planet in the habitable zone.</p>
+
+            <h3>5. Could Life Exist Beyond Earth?</h3>
+            <p>
+                Scientists search for worlds with liquid water,
+                suitable atmospheres and stable environments.
+                Being in the habitable zone does not prove that life exists.
+            </p>
+
+            <p>No life beyond Earth has been confirmed so far. The search continues.</p>
+
+            <a href="astronomy.html">Explore the Astronomy Guide</a>
+
+        </div>
+    </section>
+
+
+    <!-- WHO WE ARE -->
+    <section id="about" class="page-content">
+        <div class="page-card">
+
+            <h2>Who We Are</h2>
+            <p>
+                Α.Γ.Α.Γ is an independent astronomy and space
+                exploration initiative built around curiosity,
+                scientific discovery and technological innovation.
+            </p>
+
+            <h3>Our Identity</h3>
+            <p>
+                We bring together astronomy, research, education
+                and technology.
+            </p>
+
+            <h3>Our Approach</h3>
+            <p>
+                We explore galaxies, black holes, stars and
+                potentially habitable exoplanets.
+            </p>
+
+            <h3>Technology & Artificial Intelligence</h3>
+            <p>
+                We plan to develop an AI-powered assistant to support
+                research and organise our digital projects.
+            </p>
+
+            <h3>Our Vision</h3>
+            <p>
+                Our vision is to grow into a platform for astronomy
+                research, education and technological development.
+            </p>
+
+            <a href="about.html">Learn More About Us</a>
+
+        </div>
+    </section>
+
+
+    <!-- OUR MISSION -->
+    <section id="mission" class="page-content">
+        <div class="page-card">
+
+            <h2>Our Mission</h2>
+            <p>
+                The mission of Α.Γ.Α.Γ is to explore the universe,
+                expand scientific knowledge and inspire curiosity
+                about everything beyond our planet.
+            </p>
+
+            <h3>Explore the Universe</h3>
+            <p>Study stars, galaxies, black holes and distant exoplanets.</p>
+
+            <h3>Advance Knowledge</h3>
+            <p>Research astronomical discoveries and share reliable scientific information.</p>
+
+            <h3>Develop Technology</h3>
+            <p>Explore artificial intelligence, software and innovative technologies.</p>
+
+            <h3>Inspire Future Explorers</h3>
+            <p>
+                Encourage people to learn about space and become part
+                of humanity's journey towards discovery.
+            </p>
+
+            <h3>Build for the Future</h3>
+            <p>
+                Develop Α.Γ.Α.Γ through research, creativity
+                and technological innovation.
+            </p>
+
+            <a href="mission.html">Read Our Mission</a>
+
+        </div>
+    </section>
+
+</main>
+
+
+<!-- MOON CALENDAR JAVASCRIPT -->
 <script>
 const agagMonths = [
-"January","February","March","April","May","June",
-"July","August","September","October","November","December"
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
 ];
 
 const agagPhases = {
-"2027-01-07":["🌑","New Moon"],
-"2027-01-15":["🌓","First Quarter"],
-"2027-01-22":["🌕","Full Moon"],
-"2027-01-29":["🌗","Last Quarter"],
+    "2027-01-07":["🌑","New Moon"],
+    "2027-01-15":["🌓","First Quarter"],
+    "2027-01-22":["🌕","Full Moon"],
+    "2027-01-29":["🌗","Last Quarter"],
 
-"2027-02-06":["🌑","New Moon"],
-"2027-02-14":["🌓","First Quarter"],
-"2027-02-20":["🌕","Full Moon"],
-"2027-02-28":["🌗","Last Quarter"],
+    "2027-02-06":["🌑","New Moon"],
+    "2027-02-14":["🌓","First Quarter"],
+    "2027-02-20":["🌕","Full Moon"],
+    "2027-02-28":["🌗","Last Quarter"],
 
-"2027-03-08":["🌑","New Moon"],
-"2027-03-15":["🌓","First Quarter"],
-"2027-03-22":["🌕","Full Moon"],
-"2027-03-30":["🌗","Last Quarter"],
+    "2027-03-08":["🌑","New Moon"],
+    "2027-03-15":["🌓","First Quarter"],
+    "2027-03-22":["🌕","Full Moon"],
+    "2027-03-30":["🌗","Last Quarter"],
 
-"2027-04-06":["🌑","New Moon"],
-"2027-04-13":["🌓","First Quarter"],
-"2027-04-20":["🌕","Full Moon"],
-"2027-04-28":["🌗","Last Quarter"],
+    "2027-04-06":["🌑","New Moon"],
+    "2027-04-13":["🌓","First Quarter"],
+    "2027-04-20":["🌕","Full Moon"],
+    "2027-04-28":["🌗","Last Quarter"],
 
-"2027-05-06":["🌑","New Moon"],
-"2027-05-13":["🌓","First Quarter"],
-"2027-05-20":["🌕","Full Moon"],
-"2027-05-28":["🌗","Last Quarter"],
+    "2027-05-06":["🌑","New Moon"],
+    "2027-05-13":["🌓","First Quarter"],
+    "2027-05-20":["🌕","Full Moon"],
+    "2027-05-28":["🌗","Last Quarter"],
 
-"2027-06-04":["🌑","New Moon"],
-"2027-06-11":["🌓","First Quarter"],
-"2027-06-19":["🌕","Full Moon"],
-"2027-06-27":["🌗","Last Quarter"],
+    "2027-06-04":["🌑","New Moon"],
+    "2027-06-11":["🌓","First Quarter"],
+    "2027-06-19":["🌕","Full Moon"],
+    "2027-06-27":["🌗","Last Quarter"],
 
-"2027-07-04":["🌑","New Moon"],
-"2027-07-10":["🌓","First Quarter"],
-"2027-07-18":["🌕","Full Moon"],
-"2027-07-26":["🌗","Last Quarter"],
+    "2027-07-04":["🌑","New Moon"],
+    "2027-07-10":["🌓","First Quarter"],
+    "2027-07-18":["🌕","Full Moon"],
+    "2027-07-26":["🌗","Last Quarter"],
 
-"2027-08-02":["🌑","New Moon"],
-"2027-08-09":["🌓","First Quarter"],
-"2027-08-17":["🌕","Full Moon"],
-"2027-08-25":["🌗","Last Quarter"],
-"2027-08-31":["🌑","New Moon"],
+    "2027-08-02":["🌑","New Moon"],
+    "2027-08-09":["🌓","First Quarter"],
+    "2027-08-17":["🌕","Full Moon"],
+    "2027-08-25":["🌗","Last Quarter"],
+    "2027-08-31":["🌑","New Moon"],
 
-"2027-09-07":["🌓","First Quarter"],
-"2027-09-15":["🌕","Full Moon"],
-"2027-09-23":["🌗","Last Quarter"],
-"2027-09-30":["🌑","New Moon"],
+    "2027-09-07":["🌓","First Quarter"],
+    "2027-09-15":["🌕","Full Moon"],
+    "2027-09-23":["🌗","Last Quarter"],
+    "2027-09-30":["🌑","New Moon"],
 
-"2027-10-07":["🌓","First Quarter"],
-"2027-10-15":["🌕","Full Moon"],
-"2027-10-22":["🌗","Last Quarter"],
-"2027-10-29":["🌑","New Moon"],
+    "2027-10-07":["🌓","First Quarter"],
+    "2027-10-15":["🌕","Full Moon"],
+    "2027-10-22":["🌗","Last Quarter"],
+    "2027-10-29":["🌑","New Moon"],
 
-"2027-11-06":["🌓","First Quarter"],
-"2027-11-14":["🌕","Full Moon"],
-"2027-11-21":["🌗","Last Quarter"],
-"2027-11-28":["🌑","New Moon"],
+    "2027-11-06":["🌓","First Quarter"],
+    "2027-11-14":["🌕","Full Moon"],
+    "2027-11-21":["🌗","Last Quarter"],
+    "2027-11-28":["🌑","New Moon"],
 
-"2027-12-06":["🌓","First Quarter"],
-"2027-12-13":["🌕","Full Moon"],
-"2027-12-20":["🌗","Last Quarter"],
-"2027-12-27":["🌑","New Moon"]
+    "2027-12-06":["🌓","First Quarter"],
+    "2027-12-13":["🌕","Full Moon"],
+    "2027-12-20":["🌗","Last Quarter"],
+    "2027-12-27":["🌑","New Moon"]
 };
 
 let agagMonthIndex = 0;
@@ -145,7 +428,7 @@ function agagGetPhase(date) {
     if (agagPhases[key]) return agagPhases[key];
 
     const known = Object.keys(agagPhases)
-        .map(k => ({date:k, time:Date.parse(k+"T12:00:00Z")}))
+        .map(k => ({date:k,time:Date.parse(k+"T12:00:00Z")}))
         .sort((a,b) => a.time-b.time);
 
     const time = date.getTime();
@@ -160,44 +443,45 @@ function agagGetPhase(date) {
         }
     }
 
-    if (!previous) return ["🌒","Waxing Crescent"];
+    if (!previous) return ["🌘","Waning Crescent"];
 
     const days = (time-previous.time)/86400000;
     const interval = next ? (next.time-previous.time)/86400000 : 7;
+    const phaseName = previous.date;
 
-    if (previous.date.includes("01-07") ||
-        previous.date.includes("02-06") ||
-        previous.date.includes("03-08") ||
-        previous.date.includes("04-06") ||
-        previous.date.includes("05-06") ||
-        previous.date.includes("06-04") ||
-        previous.date.includes("07-04") ||
-        previous.date.includes("08-02") ||
-        previous.date.includes("08-31") ||
-        previous.date.includes("09-30") ||
-        previous.date.includes("10-29") ||
-        previous.date.includes("11-28") ||
-        previous.date.includes("12-27")) {
+    if (phaseName.includes("01-07") ||
+        phaseName.includes("02-06") ||
+        phaseName.includes("03-08") ||
+        phaseName.includes("04-06") ||
+        phaseName.includes("05-06") ||
+        phaseName.includes("06-04") ||
+        phaseName.includes("07-04") ||
+        phaseName.includes("08-02") ||
+        phaseName.includes("08-31") ||
+        phaseName.includes("09-30") ||
+        phaseName.includes("10-29") ||
+        phaseName.includes("11-28") ||
+        phaseName.includes("12-27")) {
         return days < interval/2
             ? ["🌒","Waxing Crescent"]
             : ["🌔","Waxing Gibbous"];
     }
 
-    if (previous.date.includes("01-15") ||
-        previous.date.includes("02-14") ||
-        previous.date.includes("03-15") ||
-        previous.date.includes("04-13") ||
-        previous.date.includes("05-13") ||
-        previous.date.includes("06-11") ||
-        previous.date.includes("07-10") ||
-        previous.date.includes("08-09") ||
-        previous.date.includes("09-07") ||
-        previous.date.includes("10-07") ||
-        previous.date.includes("11-06") ||
-        previous.date.includes("12-06")) {
+    if (phaseName.includes("01-15") ||
+        phaseName.includes("02-14") ||
+        phaseName.includes("03-15") ||
+        phaseName.includes("04-13") ||
+        phaseName.includes("05-13") ||
+        phaseName.includes("06-11") ||
+        phaseName.includes("07-10") ||
+        phaseName.includes("08-09") ||
+        phaseName.includes("09-07") ||
+        phaseName.includes("10-07") ||
+        phaseName.includes("11-06") ||
+        phaseName.includes("12-06")) {
         return days < interval/2
             ? ["🌔","Waxing Gibbous"]
-            : ["🌕","Full Moon approaching"];
+            : ["🌖","Waning Gibbous"];
     }
 
     return days < interval/2
@@ -214,8 +498,9 @@ function agagSelectDay(day) {
         "<h3 style='color:#e4c47d'>" + phase[0] + " " +
         day + " " + agagMonths[agagMonthIndex] + " 2027</h3>" +
         "<p>" + phase[1] + "</p>" +
-        (agagPhases[key] ? "<p>Official primary phase date</p>" :
-        "<p>Approximate phase between primary phase dates</p>");
+        (agagPhases[key]
+            ? "<p>Listed main phase date</p>"
+            : "<p>Approximate intermediate phase</p>");
 }
 
 function agagRender() {
@@ -228,11 +513,11 @@ function agagRender() {
     const first = new Date(Date.UTC(2027,agagMonthIndex,1)).getUTCDay();
     const total = new Date(Date.UTC(2027,agagMonthIndex+1,0)).getUTCDate();
 
-    for(let i=0;i<first;i++) {
+    for (let i=0;i<first;i++) {
         grid.appendChild(document.createElement("div"));
     }
 
-    for(let day=1;day<=total;day++) {
+    for (let day=1;day<=total;day++) {
         const date = new Date(Date.UTC(2027,agagMonthIndex,day,12));
         const phase = agagGetPhase(date);
         const key = date.toISOString().slice(0,10);
@@ -245,8 +530,9 @@ function agagRender() {
         cell.innerHTML =
             "<b style='color:#e4c47d'>" + day + "</b><br>" +
             "<span style='font-size:21px'>" + phase[0] + "</span>" +
-            (agagPhases[key] ?
-            "<br><span style='font-size:9px;color:#e4c47d'>MAIN PHASE</span>" : "");
+            (agagPhases[key]
+                ? "<br><span style='font-size:9px;color:#e4c47d'>MAIN PHASE</span>"
+                : "");
 
         cell.onclick = () => agagSelectDay(day);
         grid.appendChild(cell);
@@ -260,261 +546,10 @@ function agagChangeMonth(direction) {
 
 agagRender();
 </script>
-<section id="galaxy-of-the-week" class="page-content">
-    <div class="page-card">
 
-        <h2>🌌 AGAG Galaxy of the Week</h2>
-
-        <img
-            src="galaxy-of-the-week.jpg"
-            alt="Andromeda Galaxy M31"
-            style="width:100%;max-height:450px;object-fit:contain;border-radius:12px;"
-        >
-
-        <h3 style="color:#e4c47d;">
-            The Andromeda Galaxy (M31)
-        </h3>
-
-        <p>
-            This week's featured galaxy is Andromeda, one of the
-            most fascinating galaxies in our cosmic neighbourhood.
-            It is a vast spiral galaxy located approximately
-            2.5 million light-years from Earth.
-        </p>
-
-        <h3>🌠 A Giant Spiral Galaxy</h3>
-
-        <p>
-            Andromeda contains an enormous collection of stars,
-            gas and cosmic dust. Its spiral structure makes it
-            one of the most recognisable galaxies in the night sky.
-            It is also larger in diameter than the Milky Way.
-        </p>
-
-        <h3>🔭 Our Galactic Neighbour</h3>
-
-        <p>
-            Andromeda is the nearest major galaxy to our Milky Way.
-            Because it is relatively close on a cosmic scale,
-            astronomers can study its structure and compare it
-            with our own galaxy.
-        </p>
-
-        <h3>✨ A Future Galactic Encounter</h3>
-
-        <p>
-            Andromeda and the Milky Way are moving towards one
-            another. Their future interaction will reshape both
-            galaxies over billions of years.
-        </p>
-
-        <h3>🚀 Why AGAG Selected It</h3>
-
-        <p>
-            Andromeda reminds us how enormous and fascinating
-            the universe is. Studying this galaxy helps us
-            understand the evolution and structure of galaxies
-            throughout the cosmos.
-        </p>
-
-        <p style="color:#c9a45c;">
-            Selected by AGAG | Galaxy of the Week
-        </p>
-
-    </div>
-</section>
-    <section id="agag-picture" class="page-content">
-    <div class="page-card">
-        <h2>AGAG Picture of the Day</h2>
-
-        <img src="daily-picture.jpg"
-             alt="AGAG Picture of the Day"
-             style="width:100%; max-height:450px; object-fit:contain; border-radius:12px;">
-
-        <h3>The Needle Galaxy (NGC 4565)</h3>
-
-<p>
-The Needle Galaxy is one of the most fascinating spiral
-galaxies in the universe. Located approximately 40 million
-light-years away in the constellation Coma Berenices,
-it is famous for its long, narrow appearance.
-</p>
-
-<h3>A Galaxy Seen Edge-On</h3>
-
-<p>
-From our perspective on Earth, we see the Needle Galaxy
-almost directly from its side. This gives it a remarkably
-thin and elongated appearance, making it look like a
-glowing cosmic needle stretching across space.
-</p>
-
-<h3>A Hidden Galactic Structure</h3>
-
-<p>
-Although it appears incredibly thin, the Needle Galaxy
-contains billions of stars, clouds of gas and dust,
-and a bright central region. A dark band of cosmic dust
-runs through its centre, revealing part of its complex
-structure.
-</p>
-
-<h3>Why Is It Important?</h3>
-
-<p>
-Studying NGC 4565 helps astronomers understand how
-spiral galaxies are structured and how their stars,
-dust and gas are distributed. It also gives us a
-different perspective on galaxies similar to our
-own Milky Way.
-</p>
-
-<h3>AGAG Cosmic Perspective</h3>
-
-<p>
-The Needle Galaxy reminds us that the universe contains
-countless extraordinary structures waiting to be
-discovered. Every distant galaxy gives us another
-opportunity to understand the cosmos.
-</p>
-
-        
-
-        <p style="color:#c9a45c;">December 20, 2026</p>
-    </div>
-</section>
-    <section id="discoveries">
-      <h2>Latest Discoveries</h2>
-      <p>Explore the latest news and discoveries in astronomy.</p>
-    
-
-<h3>1. Hubble Captures a Sea of Stars</h3>
-<p><strong>December 16, 2026</strong></p>
-<p>NASA's Hubble Space Telescope captured a spectacular region filled with stars near the centre of the Milky Way. These observations will help prepare future research with the Roman Space Telescope.</p>
-
-<h3>2. Two Supermassive Black Holes Discovered Close Together</h3>
-<p><strong>December 13, 2026</strong></p>
-<p>NASA's Chandra X-ray Observatory helped confirm two supermassive black holes in the distant system MG B2016+112. They are separated by approximately 570 light-years.</p>
-
-<h3>3. Gaia Creates an Incredible Map of the Galaxy</h3>
-<p><strong>December 2026</strong></p>
-<p>The European Space Agency's Gaia mission released an enormous collection of observations covering billions of stars and other celestial objects, including possible exoplanets and black hole candidates.</p>
-
-<h3>4. NASA Reveals Roman Telescope's First Images</h3>
-<p><strong>December 7, 2026</strong></p>
-<p>NASA revealed the first images from the Nancy Grace Roman Space Telescope, including a view containing approximately 300 million stars near the centre of the Milky Way.</p>
-
-<h3>5. Hubble Finds a Strange Pattern Around Saturn</h3>
-<p><strong>September 2026</strong></p>
-<p>Hubble observations revealed a giant ten-sided atmospheric pattern around Saturn's south pole, an unusual discovery resembling its famous northern hexagon.</p>
-
-<h3>The Future of Astronomy</h3>
-<p>As telescopes become more powerful and missions explore new destinations, humanity will continue uncovering mysteries about the universe.</p>
-
-<p><strong>Α.Γ.Α.Γ — Exploring Beyond the Unknown.</strong></p>
-
-    <section id="projects">
-      <h2>Our Projects</h2>
-      <p>Discover what Α.Γ.Α.Γ is working on.</p>
-    We explore planets, stars, galaxies, and other celestial
-objects through astronomical observation and research.
-</p>
-
-<h3>Space Research</h3>
-<p>
-We investigate fascinating cosmic phenomena and work
-to better understand how the universe works.
-</p>
-
-<h3>Technology & Innovation</h3>
-<p>
-We aim to develop creative technological ideas and tools
-that could support future astronomy and space exploration.
-</p>
-
-<h3>Our Vision</h3>
-<p>
-Our goal is to turn curiosity into discovery. Every project
-brings us closer to understanding the universe.
-</p>
-
-    <section id="guide">
-      
-      <p>Learn about stars, galaxies and the universe.</p>
-    
-<p>Explore the wonders of our universe, from black holes to distant worlds.</p>
-
-<h3>1. Famous Black Holes</h3>
-<p><strong>Sagittarius A*</strong> is the supermassive black hole at the centre of our Milky Way.</p>
-<p><strong>M87*</strong> became the first black hole ever imaged.</p>
-<p><strong>Cygnus X-1</strong> is one of the first widely accepted black hole discoveries.</p>
-
-<h3>2. Extraordinary Stars</h3>
-<p><strong>The Sun:</strong> The star at the centre of our solar system.</p>
-<p><strong>Betelgeuse:</strong> A giant red supergiant in Orion.</p>
-<p><strong>Sirius:</strong> The brightest star in Earth's night sky.</p>
-<p><strong>Proxima Centauri:</strong> The closest known star to our Sun.</p>
-
-<h3>3. Planetary Systems</h3>
-<p><strong>Our Solar System:</strong> Eight planets orbiting the Sun.</p>
-<p><strong>TRAPPIST-1:</strong> A system with seven known Earth-sized planets.</p>
-<p><strong>Kepler-90:</strong> A system with eight confirmed planets.</p>
-
-<h3>4. Exoplanets and the Search for Life</h3>
-<p><strong>Proxima Centauri b:</strong> A nearby planet in its star's habitable zone.</p>
-<p><strong>TRAPPIST-1e:</strong> An Earth-sized world of scientific interest.</p>
-<p><strong>TOI-700 d:</strong> An Earth-sized planet in its star's habitable zone.</p>
-<p><strong>K2-18 b:</strong> A planet whose atmosphere contains interesting chemical molecules.</p>
-<p><strong>Kepler-186f:</strong> An Earth-sized planet in the habitable zone.</p>
-
-<h3>5. Could Life Exist Beyond Earth?</h3>
-<p>Scientists search for worlds with liquid water, suitable atmospheres and stable environments. Being in the habitable zone does not prove that life exists.</p>
-<p>No life beyond Earth has been confirmed so far. The search continues.</p>
-
-<h3>The Mission of Α.Γ.Α.Γ.</h3>
-<p>Our mission is to explore, understand and share the wonders of the universe.</p>
-<p><strong>Α.Γ.Α.Γ — Exploring Beyond the Unknown.</strong></p>
-  </main>
+<footer style="text-align:center;padding:30px;color:#c9a45c;">
+    <p>Α.Γ.Α.Γ — Exploring Beyond the Unknown.</p>
+</footer>
 
 </body>
 </html>
-<section id="about">
-  <h2>Who We Are</h2>
-  <p>Α.Γ.Α.Γ is an independent astronomy and space exploration initiative built around curiosity, scientific discovery and technological innovation.</p>
-
-  <h3>Our Identity</h3>
-  <p>We bring together astronomy, research, education and artificial intelligence.</p>
-
-  <h3>Our Approach</h3>
-  <p>We explore galaxies, black holes, stars and potentially habitable exoplanets.</p>
-
-  <h3>Technology & Artificial Intelligence</h3>
-  <p>We plan to develop an AI-powered assistant to support research and organise our digital projects.</p>
-
-  <h3>Our Vision</h3>
-  <p>Our vision is to grow into a platform for astronomy research, education and technological development.</p>
-
-  <p><strong>Α.Γ.Α.Γ — Exploring Beyond the Unknown.</strong></p>
-</section>
-
-<section id="mission">
-  <h2>Our Mission</h2>
-  <p>The mission of Α.Γ.Α.Γ is to explore the universe, expand scientific knowledge and inspire curiosity about everything beyond our planet.</p>
-
-  <h3>Explore the Universe</h3>
-  <p>Study stars, galaxies, black holes and distant exoplanets.</p>
-
-  <h3>Advance Knowledge</h3>
-  <p>Research astronomical discoveries and share reliable scientific information.</p>
-
-  <h3>Develop Technology</h3>
-  <p>Explore artificial intelligence, software and innovative technologies.</p>
-
-  <h3>Inspire Future Explorers</h3>
-  <p>Encourage people to learn about space and become part of humanity's journey towards discovery.</p>
-
-  <h3>Build for the Future</h3>
-  <p>Develop Α.Γ.Α.Γ through research, creativity and technological innovation.</p>
-
-  <p><strong>Α.Γ.Α.Γ — Exploring Beyond the Unknown.</strong></p>
-</section>
